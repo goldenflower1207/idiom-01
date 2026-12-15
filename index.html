@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成語故事屋：短文填空大挑戰</title>
+  <style>
+    :root {
+      --bg-cream: #fffdf7;
+      --primary: #ff8a5b;
+      --primary-dark: #e66a3c;
+      --secondary: #4ecdc4;
+      --secondary-dark: #38a89f;
+      --accent: #ffd166;
+      --text-main: #3d352e;
+      --text-muted: #7a6f67;
+      --card-bg: #ffffff;
+      --border-soft: #f0e4d7;
+      --success: #2ec4b6;
+      --danger: #e71d36;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#f5e6d3 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #ff9a76 0%, #ffbe76 100%);
+      color: white;
+      padding: 24px 20px;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(255, 138, 91, 0.25);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.12);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Student Bar */
+    .student-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .student-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .student-inputs label {
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .student-inputs input {
+      padding: 6px 12px;
+      border: 2px solid #e2d5c8;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      width: 120px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .student-inputs input:focus {
+      border-color: var(--primary);
+    }
+
+    .score-summary {
+      font-weight: bold;
+      color: var(--primary-dark);
+      background: #fff3eb;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* Stage Navigation Tabs */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: #fff5ef;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(255, 138, 91, 0.2);
+    }
+
+    .tab-btn .stage-title {
+      display: block;
+      font-weight: bold;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .tab-btn .stage-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tab-badge {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #eee;
+      color: #666;
+      font-weight: bold;
+    }
+
+    .tab-badge.done {
+      background: #d8f8f4;
+      color: #168a7e;
+    }
+
+    /* Idiom Word Bank (Top & Bottom Synced) */
+    .word-bank-card {
+      background: #fff9f2;
+      border: 2.5px solid #ffd8be;
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(255, 138, 91, 0.1);
+    }
+
+    .word-bank-top {
+      margin-bottom: 18px;
+    }
+
+    .word-bank-bottom {
+      margin-top: 22px;
+      background: #f4fbfa;
+      border-color: #bceae5;
+    }
+
+    .word-bank-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-bank-header h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-bank-bottom .word-bank-header h3 {
+      color: #1f7a73;
+    }
+
+    .hint-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid #f0cbb1;
+      color: var(--text-main);
+      padding: 6px 13px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .word-bank-bottom .chip {
+      border-color: #a8dcd7;
+    }
+
+    .chip:hover:not(.used):not(:disabled) {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .word-bank-bottom .chip:hover:not(.used):not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .chip.used {
+      background: #ece6e1 !important;
+      border-color: #dcd3cc !important;
+      color: #a69c94 !important;
+      text-decoration: line-through;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* MIDDLE SECTION: Story Article Card */
+    .story-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 600px) {
+      .story-card {
+        padding: 20px 16px;
+      }
+    }
+
+    .story-title {
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border-soft);
+      color: #2b7a78;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .story-week-tag {
+      font-size: 0.85rem;
+      background: #e0f7f5;
+      color: #206a68;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .story-content {
+      font-size: 1.15rem;
+      line-height: 2.35;
+      color: #2f2924;
+      text-align: justify;
+    }
+
+    .story-content p {
+      margin: 0 0 18px;
+      text-indent: 2em;
+    }
+
+    /* Blank Slots inside Story */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 118px;
+      height: 36px;
+      padding: 0 10px;
+      margin: 0 4px;
+      border-bottom: 3px solid var(--secondary);
+      background: #f2fbfa;
+      border-radius: 8px 8px 2px 2px;
+      font-weight: bold;
+      font-size: 1.02rem;
+      color: #1f7a73;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.2s;
+      text-indent: 0;
+    }
+
+    .blank-slot:hover {
+      background: #dff6f3;
+    }
+
+    .blank-slot.active-slot {
+      background: #fff3cd;
+      border-bottom-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 138, 91, 0.3);
+      color: var(--primary-dark);
+    }
+
+    .blank-slot.filled {
+      background: #e6f7ff;
+      border-bottom-color: #1890ff;
+      color: #0958d9;
+    }
+
+    .blank-slot.correct {
+      background: #d9f7be !important;
+      border-bottom-color: #389e0d !important;
+      color: #237804 !important;
+      cursor: default;
+    }
+
+    .blank-slot.wrong {
+      background: #ffccc7 !important;
+      border-bottom-color: #cf1322 !important;
+      color: #a8071a !important;
+      cursor: default;
+    }
+
+    .slot-num {
+      font-size: 0.78rem;
+      background: rgba(0,0,0,0.08);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 5px;
+      color: #555;
+    }
+
+    .correction-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      background: #389e0d;
+      color: white;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+      vertical-align: middle;
+      text-indent: 0;
+    }
+
+    /* Action Buttons */
+    .action-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 138, 91, 0.35);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-reset {
+      background: #f0ebe6;
+      color: var(--text-main);
+    }
+
+    .btn-reset:hover {
+      background: #e2dad3;
+    }
+
+    .btn-next {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(78, 205, 196, 0.35);
+    }
+
+    .btn-next:hover {
+      background: var(--secondary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-cert {
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      color: #4a2c00;
+      box-shadow: 0 4px 15px rgba(253, 160, 133, 0.45);
+    }
+
+    .btn-cert:hover {
+      transform: scale(1.03);
+    }
+
+    /* Feedback & Explanations */
+    .result-banner {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #f6ffed;
+      border: 2px solid #b7eb8f;
+      text-align: center;
+      display: none;
+    }
+
+    .result-banner h4 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: #237804;
+    }
+
+    .glossary-box {
+      margin-top: 22px;
+      padding: 18px;
+      background: #fafafa;
+      border-radius: 16px;
+      border: 1.5px solid #e8e8e8;
+      display: none;
+    }
+
+    .glossary-box h4 {
+      margin: 0 0 12px;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .glossary-item {
+      background: white;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      font-size: 0.9rem;
+    }
+
+    .glossary-item strong {
+      color: var(--primary-dark);
+    }
+
+    /* Certificate Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .cert-paper {
+      background: #fffef9;
+      max-width: 680px;
+      width: 100%;
+      border: 10px double #e0a96d;
+      border-radius: 16px;
+      padding: 36px 32px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    .cert-school {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #8c5a2b;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .cert-title {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #d96b27;
+      letter-spacing: 8px;
+      margin: 6px 0 20px;
+    }
+
+    .cert-body {
+      font-size: 1.15rem;
+      line-height: 2;
+      color: #333;
+      text-align: left;
+      margin: 0 auto 24px;
+      max-width: 540px;
+    }
+
+    .cert-highlight {
+      font-weight: bold;
+      color: #c94a1a;
+      border-bottom: 2px solid #e0a96d;
+      padding: 0 6px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed #d9c3a9;
+      font-size: 0.95rem;
+      color: #665;
+    }
+
+    .cert-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .cert-paper, .cert-paper * {
+        visibility: visible;
+      }
+      .cert-paper {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+      .cert-actions {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📚 成語故事屋：短文填空大挑戰</h1>
+    <p>文章上下方都有同步的「成語提示庫」，點選成語就能直接填入空格喔！</p>
+  </header>
+
+  <!-- 學生資料與總分列 -->
+  <div class="student-bar">
+    <div class="student-inputs">
+      <label for="studentClass">班級：</label>
+      <input type="text" id="studentClass" value="四年六班" />
+      <label for="studentName">姓名：</label>
+      <input type="text" id="studentName" placeholder="請輸入姓名" />
+    </div>
+    <div class="score-summary">
+      已完成：<span id="completedCount">0</span> / 4 關 ｜ 累積總分：<span id="totalScore">0</span> 分
+    </div>
+  </div>
+
+  <!-- 四大關卡切換按鈕 -->
+  <div class="stage-tabs" id="stageTabs"></div>
+
+  <!-- 【上方】成語提示庫（與下方同步） -->
+  <section class="word-bank-card word-bank-top">
+    <div class="word-bank-header">
+      <h3>🧩 成語提示庫（上方選詞區｜上下畫記同步）</h3>
+      <span class="hint-text">💡 目前游標停在第 <strong class="active-slot-label">1</strong> 格（點擊空格可切換位置或清除）</span>
+    </div>
+    <div class="word-chips" id="wordChipsTop"></div>
+  </section>
+
+  <!-- 【中間】故事文章區 -->
+  <main class="story-card">
+    <div class="story-title">
+      <span id="storyHeading">第一關</span>
+      <span class="story-week-tag" id="storyWeekTag">第 1～4 週成語</span>
+    </div>
+
+    <div class="story-content" id="storyContent"></div>
+
+    <!-- 【下方】成語提示庫（與上方同步） -->
+    <section class="word-bank-card word-bank-bottom">
+      <div class="word-bank-header">
+        <h3>🧩 成語提示庫（下方選詞區｜上下畫記同步）</h3>
+        <span class="hint-text">💡 目前游標停在第 <strong class="active-slot-label">1</strong> 格（讀到後半段可直接點這裡！）</span>
+      </div>
+      <div class="word-chips" id="wordChipsBottom"></div>
+    </section>
+
+    <div class="action-row" id="actionRow">
+      <button class="btn btn-submit" id="submitBtn" onclick="gradeCurrentStage()">✅ 交卷批改</button>
+      <button class="btn btn-reset" id="resetBtn" onclick="resetCurrentStage()">🔄 清空重填</button>
+      <button class="btn btn-next" id="nextBtn" style="display:none;" onclick="goNextStage()">➡️ 前往下一關</button>
+      <button class="btn btn-cert" id="certBtn" style="display:none;" onclick="openCertificate()">🏆 領取榮譽獎狀</button>
+    </div>
+
+    <div class="result-banner" id="resultBanner"></div>
+
+    <div class="glossary-box" id="glossaryBox">
+      <h4>📖 本關成語小字典（批改後解鎖複習）</h4>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- 榮譽獎狀彈窗 -->
+<div class="modal-overlay" id="certModal">
+  <div class="cert-paper">
+    <div class="cert-school">桃園市中壢區元生國民小學</div>
+    <div class="cert-title">榮 譽 獎 狀</div>
+    <div class="cert-body">
+      茲鼓勵 <span class="cert-highlight" id="certClass">四年六班</span>
+      <span class="cert-highlight" id="certName">小花同學</span> 參加「成語故事屋：短文填空大挑戰」，認真閱讀四篇長文並完成 70 則成語語境挑戰，表現優異！<br>
+      總積分：<span class="cert-highlight" id="certScore">400</span> 分（滿分 400 分）<br>
+      榮獲稱號：<span class="cert-highlight" id="certRank">才高八斗成語小博士</span><br>
+      特頒此狀，以資鼓勵！
+    </div>
+    <div class="cert-footer">
+      <span>導師：小花老師 敬賀</span>
+      <span id="certDate">中華民國 115 年 12 月 15 日</span>
+    </div>
+    <div class="cert-actions">
+      <button class="btn btn-submit" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      <button class="btn btn-reset" onclick="closeCertificate()">關閉視窗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 成語解釋資料庫
+  const DEFINITIONS = {
+    "才高八斗": "比喻才學極高。",
+    "一波三折": "比喻事情進行曲折多變。",
+    "一意孤行": "指某人不接受勸告，固執己見，獨斷獨行。",
+    "一諾千金": "形容信守承諾，說話算數。",
+    "入鄉隨俗": "比喻適應環境，隨遇而安。",
+    "千里迢迢": "形容路途非常遙遠。",
+    "千鈞一髮": "比喻非常危險。",
+    "千嬌百媚": "美好的容貌跟體態。",
+    "才疏學淺": "謙稱自己才能不足，學問淺薄。",
+    "不倫不類": "形容不像樣或不合格式。",
+    "井然有序": "條理分明而有秩序。",
+    "天旋地轉": "天地轉動，用以形容頭暈眼花。",
+    "心浮氣躁": "形容情緒不穩，容易使人動怒。",
+    "永垂不朽": "永遠流傳而不磨滅。",
+    "大同小異": "形容事物略有差異，但大致相同。",
+    "白頭偕老": "形容夫妻恩愛到老。",
+    "步履維艱": "形容走路非常吃力。",
+    "如膠似漆": "比喻感情親密、堅固。",
+    "有驚無險": "事情雖然有波折，但還算順利。",
+    "行將就木": "指年紀已大，壽命將盡。",
+    "冷眼旁觀": "形容漠不關心。",
+    "完璧歸趙": "比喻物歸原主。",
+    "扶老攜幼": "形容民眾成群結隊而行。",
+    "改邪歸正": "改掉不好的行為，走回正途。",
+    "言而無信": "說話不講信用。",
+    "供不應求": "供給量不能滿足需求量。",
+    "周而復始": "循環不斷。",
+    "孟母三遷": "形容家長為教育子女，選擇良好的學習環境所花的苦心。",
+    "欣喜若狂": "形容高興到了極點。",
+    "盲人摸象": "比喻以偏概全，不能了解真相。",
+    "孤注一擲": "比喻危急時，投入全部力量，作最後的冒險。",
+    "亭亭玉立": "形容女子身材修長苗條，體態秀美的樣子。",
+    "怒髮衝冠": "形容極度憤怒的樣子。",
+    "恰如其分": "剛好符合分寸。形容做事、說話十分恰當。",
+    "枯木逢春": "比喻雖處於絕境卻重獲生機，或劣境突然轉好。",
+    "皇天不負苦心人": "形容老天有眼，絕不會辜負意志堅強與刻苦耐勞的人。",
+    "相依為命": "互相依靠，共同生活。",
+    "相映成趣": "互相襯托而更添意趣。",
+    "相敬如賓": "形容夫妻間相處融洽，互相敬愛。",
+    "飛黃騰達": "比喻在仕途或事業上很得志。",
+    "家徒四壁": "形容家境極為貧困。",
+    "家喻戶曉": "形容事情、名聲傳播極廣。",
+    "班門弄斧": "比喻在行家面前賣弄本事，不自量力。",
+    "舐犢情深": "比喻父母疼愛子女的慈愛與深情。",
+    "軒然大波": "比喻大的糾紛或風波。",
+    "骨瘦如柴": "形容非常消瘦的樣子。",
+    "鬥志昂揚": "奮發進取的意志。",
+    "從善如流": "比喻樂於接受別人好的意見。",
+    "推陳出新": "除去老舊的，創造出新的事物或方法。",
+    "殺氣騰騰": "形容氣勢凶狠。",
+    "淒風苦雨": "比喻悲慘的情況。",
+    "眾叛親離": "形容不得人心，處境孤立。",
+    "尋根究底": "詳究事物的底細。",
+    "循循善誘": "循序漸進的誘導。",
+    "惻隱之心": "同情憐憫之心。",
+    "晶瑩剔透": "光亮透明的樣子。",
+    "殘而不廢": "形容人不因身體上的缺陷，而更加奮發向上。",
+    "無所不在": "任何地方都存在。",
+    "無微不至": "每一個細微處都照顧到。形容非常精細周到。",
+    "無價之寶": "無法估量其價值的寶物。形容極為珍貴的東西。",
+    "焦躁不安": "焦急煩躁而使身心不平靜。",
+    "稍縱即逝": "表示時間或機會容易錯失。",
+    "絕無僅有": "只此一個，絕無其他。形容極為稀少。",
+    "肅然起敬": "因受感動而莊嚴地興起欽佩敬重之心。",
+    "萍水相逢": "比喻兩個人本來不相識，因機緣巧合偶然相逢，亦指交情尚屬微淺。",
+    "閒情逸致": "閒適安逸的情趣。",
+    "陽奉陰違": "表面上遵守奉行，私底下卻不照辦。",
+    "雲淡風輕": "形容天色晴朗美好。",
+    "感激涕零": "形容非常感謝。",
+    "慈眉善目": "形容慈祥、和善的容貌。"
+  };
+
+  // 四大關卡短文設計（完整覆蓋全部 70 則成語）
+  const STAGES = [
+    {
+      id: 0,
+      tabTitle: "第一關",
+      weekLabel: "第 1～4 週成語",
+      storyTitle: "《小宇的奇幻文化之旅》",
+      paragraphs: [
+        "暑假期間，我們全家 {0} 地搭飛機前往日本旅行。出發前的準備過程可說是 {1} ，先是護照差點過期，後來又遇到颱風差點停飛，幸好最後 {2} ，順利抵達目的地。媽媽提醒我，出國旅遊一定要懂得 {3} ，尊重當地的禮儀，如果穿著隨便去參加傳統茶道，就會顯得 {4} 。",
+        "接待我們的導遊林先生不但 {5} ，對日本歷史瞭若指掌，還把大家的行程安排得 {6} 。他從不 {7} ，每次都會先問大家的意見。昨天他說好要帶我們去參觀百年古剎，果然 {8} ，一大早就準時在飯店門口等大家。古剎裡供奉著許多歷史英雄，他們保家衛國的精神 {9} ，讓人十分敬佩。",
+        "中午我們在庭園餐廳用餐，雖然各地的拉麵口味 {10} ，但這家老店特別香濃。我們看見一對感情 {11} 的老夫妻坐在櫻花樹下，導遊笑著說，他們從年輕相愛至今，真是令人羨慕的 {12} 。用餐時，一位年紀很大、看起來彷彿 {13} 的老爺爺因為腳傷而 {14} ，小宇立刻跑過去扶他一把。",
+        "下午我們去體驗雲霄飛車，轉了幾圈下來，我感到一陣 {15} ，差點站不穩。接著去看傳統歌舞劇，舞臺上的演員個個 {16} ，動作優雅極了！回程途中，一輛腳踏車突然衝出來，就在 {17} 之際，司機叔叔冷靜地踩下煞車。這次旅行讓我學到，遇到突發狀況千萬不能 {18} ，更要保持謙虛，畢竟自己還 {19} ，需要多看多學呢！"
+      ],
+      answers: [
+        "千里迢迢", "一波三折", "有驚無險", "入鄉隨俗", "不倫不類",
+        "才高八斗", "井然有序", "一意孤行", "一諾千金", "永垂不朽",
+        "大同小異", "如膠似漆", "白頭偕老", "行將就木", "步履維艱",
+        "天旋地轉", "千嬌百媚", "千鈞一髮", "心浮氣躁", "才疏學淺"
+      ]
+    },
+    {
+      id: 1,
+      tabTitle: "第二關",
+      weekLabel: "第 5～8 週成語",
+      storyTitle: "《社區裡的溫暖奇蹟》",
+      paragraphs: [
+        "週末早晨，社區廣場舉辦了愛心園遊會，附近的居民 {0} 地前來參加，現場熱鬧滾滾。這場活動的發起人是李爺爺和李奶奶，他們結婚五十年來一直 {1} ，從未紅過臉。園遊會裡，手工餅乾攤位特別受歡迎，才開賣半小時就 {2} ，大家只好排隊等候下一批出爐。",
+        "活動進行到一半，突然有個調皮的少年偷走了愛心捐款箱！圍觀的路人中，有人只是 {3} ，不敢上前；但正義感十足的王叔叔卻 {4} ，大喊一聲便追了上去。少年跑進死巷後無路可退，正想 {5} 翻過高牆時，被及時趕到的警察攔了下來，捐款箱終於順利 {6} 。",
+        "警察並沒有嚴厲責罵少年，而是了解他家境困難後，耐心地勸導他要 {7} ，不要做 {8} 、傷害別人的事。少年聽了十分羞愧，決定把偷來的零錢全數歸還。這件事告訴我們，看事情不能像 {9} 一樣只看表面，應該多一點理解與包容。",
+        "其實，這位少年和生病的奶奶 {10} ，生活十分辛苦。社區裡的張媽媽為了讓孩子有好榜樣，平時就像 {11} 般用心教育子女，這時也主動邀請少年來家裡免費課輔。張媽媽說話 {12} ，從不誇大，總是默默行善。在大家的幫助下，少年的人生彷彿 {13} ，重新燃起希望。一年四季 {14} 地運轉，愛心也在社區裡傳遞開來。園遊會結束後，少年在作文比賽得了第一名，全社區都為他 {15} ！未來他不求 {16} ，只希望能像大家一樣幫助別人。看著花園裡紅花與綠葉 {17} ，以及一旁長得 {18} 的大姐姐正笑著鼓勵少年，我們深深體會到：只要肯努力， {19} ！"
+      ],
+      answers: [
+        "扶老攜幼", "相敬如賓", "供不應求", "冷眼旁觀", "怒髮衝冠",
+        "孤注一擲", "完璧歸趙", "改邪歸正", "言而無信", "盲人摸象",
+        "相依為命", "孟母三遷", "恰如其分", "枯木逢春", "周而復始",
+        "欣喜若狂", "飛黃騰達", "相映成趣", "亭亭玉立", "皇天不負苦心人"
+      ]
+    },
+    {
+      id: 2,
+      tabTitle: "第三關",
+      weekLabel: "第 9～12 週成語",
+      storyTitle: "《永不放棄的小畫家》",
+      paragraphs: [
+        "阿哲是一位在網路上 {0} 的年輕插畫家，他的作品充滿生命力，深受大家喜愛。然而，很少人知道他小時候其實家境貧寒，家中幾乎 {1} ，連買一盒蠟筆都是奢望。更不幸的是，一場大病讓他右手失去力氣，只能改用左手練習畫畫，但他憑著 {2} 的精神，從未向命運低頭。",
+        "剛開始練習時，阿哲曾因為畫不好而想放棄，甚至對自己產生懷疑，在心裡掀起了一場 {3} 。那段時間，他整個人瘦得 {4} ，彷彿置身在 {5} 之中。幸好，他的父母對他 {6} ，每天陪在他身邊鼓勵他；美術老師也 {7} 地指導他觀察光影變化，並對他 {8} 地照顧，替他準備特製的畫筆。",
+        "阿哲非常懂得 {9} ，只要老師提出建議，他一定立刻修改；同時他也喜歡 {10} ，研究各種顏料混合後的奇妙效果。為了讓作品更有特色，他不斷 {11} ，把傳統水墨與現代漫畫結合在一起。雖然在畫展上，有些傲慢的評論家 {12} 地批評他，甚至在公開場合 {13} ，想炫耀自己的技巧，但阿哲始終保持謙虛與 {14} 的態度面對挑戰。",
+        "有一次，阿哲在公園寫生時，看見一隻受傷的小鳥，他立刻發揮 {15} ，把小鳥帶回家細心照料。他常說，父母的愛就像陽光一樣 {16} ，是人生中最珍貴的 {17} 。昨天，阿哲的新作品在國際比賽獲得金獎，畫作裡的露珠畫得 {18} ，令人驚嘆！至於那個曾經嘲笑他、最後卻因抄襲別人作品而 {19} 的評論家，則再也沒有人願意相信他了。"
+      ],
+      answers: [
+        "家喻戶曉", "家徒四壁", "殘而不廢", "軒然大波", "骨瘦如柴",
+        "淒風苦雨", "舐犢情深", "循循善誘", "無微不至", "從善如流",
+        "尋根究底", "推陳出新", "殺氣騰騰", "班門弄斧", "鬥志昂揚",
+        "惻隱之心", "無所不在", "無價之寶", "晶瑩剔透", "眾叛親離"
+      ]
+    },
+    {
+      id: 3,
+      tabTitle: "第四關",
+      weekLabel: "第 10～14 週成語",
+      storyTitle: "《守護森林的秘密任務》",
+      paragraphs: [
+        "週末早上，天空一片 {0} ，微風輕輕吹過，正是適合去森林健行的好日子。我和爸爸帶著相機，抱著 {1} 的心情走進步道，希望能拍到傳說中 {2} 的台灣藍鵲。我們在林間與一位 {3} 的老護林員 {4} ，雖然彼此是第一次見面，老爺爺卻熱情地和我們聊了起來。",
+        "老爺爺告訴我們，這座森林裡有許多大自然的 {5} ，但最近卻發現有不肖商人偷偷砍伐樹木。這群人表面上答應會保護環境，私底下卻 {6} ，實在可惡！說到這裡，老爺爺原本和藹的臉龐突然變得 {7} ，讓人感受到他守護山林的決心。我們聽了既生氣又 {8} ，立刻決定幫忙巡邏。",
+        "老爺爺提醒我們，山裡的氣候變化很快，好天氣往往 {9} ，必須隨時注意安全。我們沿著小溪仔細 {10} ，果然在草叢裡發現了被藏起來的珍貴檜木！那塊木頭紋理細緻，散發著清香。在大家的合作下，森林警察很快趕到現場，把這批木材 {11} ，沒有讓壞人得逞。",
+        "老爺爺看著失而復得的檜木，感動得 {12} ，連聲向我們道謝。他說，只要大家心中都有愛護自然的 {13} ，就能讓山林永遠生機勃勃。回家的路上，我看見夕陽與晚霞在天邊 {14} ，心裡對這位默默守護森林的老爺爺感到 {15} ！"
+      ],
+      answers: [
+        "雲淡風輕", "閒情逸致", "絕無僅有", "慈眉善目", "萍水相逢",
+        "無價之寶", "陽奉陰違", "殺氣騰騰", "焦躁不安", "稍縱即逝",
+        "尋根究底", "完璧歸趙", "感激涕零", "惻隱之心", "相映成趣",
+        "肅然起敬"
+      ]
+    }
+  ];
+
+  // 狀態管理
+  let currentStageIdx = 0;
+  const userState = STAGES.map(stage => ({
+    userAnswers: new Array(stage.answers.length).fill(null),
+    shuffledBank: shuffleArray([...stage.answers]),
+    activeSlot: 0,
+    submitted: false,
+    score: 0
+  }));
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // 初始化渲染
+  function init() {
+    renderTabs();
+    renderStage(0);
+  }
+
+  function renderTabs() {
+    const tabsEl = document.getElementById("stageTabs");
+    tabsEl.innerHTML = "";
+    STAGES.forEach((stage, idx) => {
+      const st = userState[idx];
+      const btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === currentStageIdx ? " active" : "");
+      btn.onclick = () => renderStage(idx);
+
+      const badgeText = st.submitted ? `✅ ${st.score} 分` : `共 ${stage.answers.length} 格`;
+      const badgeClass = st.submitted ? "tab-badge done" : "tab-badge";
+
+      btn.innerHTML = `
+        <span class="stage-title">${stage.tabTitle}</span>
+        <span class="stage-sub">${stage.weekLabel}</span>
+        <span class="${badgeClass}">${badgeText}</span>
+      `;
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  // 渲染成語詞庫（同時更新上方與下方，保持畫記完全同步）
+  function renderSyncedWordBanks(st) {
+    const bankContainers = [
+      document.getElementById("wordChipsTop"),
+      document.getElementById("wordChipsBottom")
+    ];
+
+    bankContainers.forEach(container => {
+      container.innerHTML = "";
+      st.shuffledBank.forEach(word => {
+        const chip = document.createElement("button");
+        const isUsed = st.userAnswers.includes(word);
+        chip.className = "chip" + (isUsed ? " used" : "");
+        chip.textContent = word;
+        chip.disabled = isUsed || st.submitted;
+        chip.onclick = () => selectWord(word);
+        container.appendChild(chip);
+      });
+    });
+
+    // 同步更新上下兩處的游標位置數字提示
+    document.querySelectorAll(".active-slot-label").forEach(el => {
+      el.textContent = st.activeSlot + 1;
+    });
+  }
+
+  function renderStage(idx) {
+    currentStageIdx = idx;
+    const stage = STAGES[idx];
+    const st = userState[idx];
+
+    renderTabs();
+
+    // 標題與週次
+    document.getElementById("storyHeading").textContent = `${stage.tabTitle}：${stage.storyTitle}`;
+    document.getElementById("storyWeekTag").textContent = stage.weekLabel;
+
+    // 同步渲染上方與下方成語提示庫
+    renderSyncedWordBanks(st);
+
+    // 渲染中間文章與空格
+    const contentEl = document.getElementById("storyContent");
+    contentEl.innerHTML = "";
+
+    stage.paragraphs.forEach(pText => {
+      const p = document.createElement("p");
+      const parts = pText.split(/(\{\d+\})/g);
+      parts.forEach(part => {
+        const match = part.match(/^\{(\d+)\}$/);
+        if (match) {
+          const slotIdx = parseInt(match[1], 10);
+          const userVal = st.userAnswers[slotIdx];
+          const correctVal = stage.answers[slotIdx];
+
+          const slotSpan = document.createElement("span");
+          let cls = "blank-slot";
+          if (!st.submitted && st.activeSlot === slotIdx) cls += " active-slot";
+          if (userVal) cls += " filled";
+
+          if (st.submitted) {
+            if (userVal === correctVal) {
+              cls += " correct";
+            } else {
+              cls += " wrong";
+            }
+          }
+
+          slotSpan.className = cls;
+          slotSpan.innerHTML = `<span class="slot-num">${slotIdx + 1}</span>${userVal ? userVal : "點此填入"}`;
+
+          if (!st.submitted) {
+            slotSpan.onclick = () => handleSlotClick(slotIdx);
+          }
+
+          p.appendChild(slotSpan);
+
+          // 若已批改且答錯，在後方顯示正確成語
+          if (st.submitted && userVal !== correctVal) {
+            const corrTag = document.createElement("span");
+            corrTag.className = "correction-tag";
+            corrTag.textContent = `正解：${correctVal}`;
+            p.appendChild(corrTag);
+          }
+        } else {
+          p.appendChild(document.createTextNode(part));
+        }
+      });
+      contentEl.appendChild(p);
+    });
+
+    // 控制按鈕與結果區顯示狀態
+    const submitBtn = document.getElementById("submitBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const certBtn = document.getElementById("certBtn");
+    const resultBanner = document.getElementById("resultBanner");
+    const glossaryBox = document.getElementById("glossaryBox");
+
+    submitBtn.disabled = st.submitted;
+    submitBtn.style.display = st.submitted ? "none" : "inline-flex";
+
+    if (st.submitted) {
+      resultBanner.style.display = "block";
+      const totalBlanks = stage.answers.length;
+      const correctCount = stage.answers.filter((ans, i) => st.userAnswers[i] === ans).length;
+      let comment = "太棒了！全部答對，你真是成語小達人！";
+      if (st.score < 100 && st.score >= 80) comment = "表現很優秀喔！再看看紅色標記的空格，把成語記牢吧！";
+      else if (st.score < 80) comment = "不錯的嘗試！對照下方的成語小字典再複習一次，會越來越厲害喔！";
+
+      resultBanner.innerHTML = `
+        <h4>🎉 本關得分：${st.score} 分（答對 ${correctCount} / ${totalBlanks} 格）</h4>
+        <p style="margin:0;">${comment}</p>
+      `;
+
+      // 顯示本關成語小字典
+      glossaryBox.style.display = "block";
+      const glossaryGrid = document.getElementById("glossaryGrid");
+      glossaryGrid.innerHTML = "";
+      stage.answers.forEach(word => {
+        const item = document.createElement("div");
+        item.className = "glossary-item";
+        item.innerHTML = `<strong>${word}</strong>：${DEFINITIONS[word] || ""}`;
+        glossaryGrid.appendChild(item);
+      });
+
+      // 下一關或獎狀按鈕
+      if (idx < STAGES.length - 1) {
+        nextBtn.style.display = "inline-flex";
+      } else {
+        nextBtn.style.display = "none";
+      }
+    } else {
+      resultBanner.style.display = "none";
+      glossaryBox.style.display = "none";
+      nextBtn.style.display = "none";
+    }
+
+    // 檢查是否四關都已完成
+    const allDone = userState.every(s => s.submitted);
+    certBtn.style.display = allDone ? "inline-flex" : "none";
+
+    updateHeaderStats();
+  }
+
+  function handleSlotClick(slotIdx) {
+    const st = userState[currentStageIdx];
+    if (st.submitted) return;
+
+    // 若該格已經有填字，點擊可以清除該格並把游標停在這裡（上下方的成語也會同步解除畫記）
+    if (st.userAnswers[slotIdx] !== null) {
+      st.userAnswers[slotIdx] = null;
+    }
+    st.activeSlot = slotIdx;
+    renderStage(currentStageIdx);
+  }
+
+  function selectWord(word) {
+    const st = userState[currentStageIdx];
+    if (st.submitted) return;
+
+    st.userAnswers[st.activeSlot] = word;
+
+    // 自動尋找下一個還沒填寫的空格
+    const total = st.userAnswers.length;
+    let nextEmpty = -1;
+    for (let offset = 1; offset <= total; offset++) {
+      const checkIdx = (st.activeSlot + offset) % total;
+      if (st.userAnswers[checkIdx] === null) {
+        nextEmpty = checkIdx;
+        break;
+      }
+    }
+    if (nextEmpty !== -1) {
+      st.activeSlot = nextEmpty;
+    }
+
+    renderStage(currentStageIdx);
+  }
+
+  function gradeCurrentStage() {
+    const stage = STAGES[currentStageIdx];
+    const st = userState[currentStageIdx];
+
+    const emptyCount = st.userAnswers.filter(v => v === null).length;
+    if (emptyCount > 0) {
+      alert(`還有 ${emptyCount} 個空格還沒填入成語喔！全部填滿再交卷吧！`);
+      return;
+    }
+
+    let correct = 0;
+    stage.answers.forEach((ans, i) => {
+      if (st.userAnswers[i] === ans) correct++;
+    });
+
+    st.score = Math.round((correct / stage.answers.length) * 100);
+    st.submitted = true;
+
+    renderStage(currentStageIdx);
+    document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function resetCurrentStage() {
+    const stage = STAGES[currentStageIdx];
+    userState[currentStageIdx] = {
+      userAnswers: new Array(stage.answers.length).fill(null),
+      shuffledBank: shuffleArray([...stage.answers]),
+      activeSlot: 0,
+      submitted: false,
+      score: 0
+    };
+    renderStage(currentStageIdx);
+  }
+
+  function goNextStage() {
+    if (currentStageIdx < STAGES.length - 1) {
+      renderStage(currentStageIdx + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function updateHeaderStats() {
+    const completed = userState.filter(s => s.submitted).length;
+    const totalScore = userState.reduce((sum, s) => sum + s.score, 0);
+    document.getElementById("completedCount").textContent = completed;
+    document.getElementById("totalScore").textContent = totalScore;
+  }
+
+  function openCertificate() {
+    const cls = document.getElementById("studentClass").value.trim() || "四年六班";
+    const name = document.getElementById("studentName").value.trim() || "認真學習的小勇士";
+    const totalScore = userState.reduce((sum, s) => sum + s.score, 0);
+
+    let rank = "成語故事小達人";
+    if (totalScore >= 380) rank = "才高八斗成語大博士";
+    else if (totalScore >= 320) rank = "尋根究底成語小高手";
+    else if (totalScore >= 240) rank = "鬥志昂揚成語好學生";
+
+    const today = new Date();
+    const rocYear = today.getFullYear() - 1911;
+    const dateStr = `中華民國 ${rocYear} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`;
+
+    document.getElementById("certClass").textContent = cls;
+    document.getElementById("certName").textContent = name;
+    document.getElementById("certScore").textContent = totalScore;
+    document.getElementById("certRank").textContent = rank;
+    document.getElementById("certDate").textContent = dateStr;
+
+    document.getElementById("certModal").style.display = "flex";
+  }
+
+  function closeCertificate() {
+    document.getElementById("certModal").style.display = "none";
+  }
+
+  init();
+</script>
+
+</body>
+</html>
